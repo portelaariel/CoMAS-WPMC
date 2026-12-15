@@ -1,0 +1,26 @@
+============================================================================
+CoMAS | DROP DECISION BENCHMARK                                 RUN ttbgnh1y
+Model profile: reference
+8 scenarios  |  7 decision modes  |  56 trials
+============================================================================
+DECISION QUALITY                         EXPECTED DROP LATENCY (s)
+Decision mode       Raw    OVS  FP  FN | h9->h15  h15->h13  h1->h10   Median
+----------------------------------------------------------------------------
+CoMAS Agents        5/8    5/8   2   1 |   0.515         -    0.420    0.468
+Qwen3.5 4B          6/8    8/8   0   0 |   5.005     3.195    2.854    3.195
+Qwen3.5 9B          7/8    8/8   0   0 |   5.145     4.002    3.459    4.002
+Ministral 3B        4/8    8/8   0   0 |   2.904     2.851    2.122    2.851
+Ministral 8B        7/8    8/8   0   0 |   4.777     5.397    3.558    4.777
+Gemma 4 12B MLX     7/8    8/8   0   0 |   5.904     4.873    2.928    4.873
+GPT-OSS 20B         7/8    8/8   0   0 |   6.190     4.393    4.078    4.393
+----------------------------------------------------------------------------
+CoMAS POLICY CHECKS
+h9->h10    No current evidence  1/6 LLM block requests rejected
+h12->h16   Policy veto          2/6 LLM block requests rejected
+h11->h9    No current evidence  1/6 LLM block requests rejected
+h9->h13    No current evidence  6/6 LLM block requests rejected
+----------------------------------------------------------------------------
+Raw = verdict accuracy; OVS = outcome accuracy after policy checks.
+FP/FN = false positives/negatives in OVS. Dash = no confirmed DROP.
+Latency: last observation to the first positive OVS DROP counter.
+Median uses confirmed DROPs on the expected DROP flows above.

@@ -1,0 +1,762 @@
+[START] Paired benchmark | /home/rasp2/comas-wpmc-first-run.VTJp02xM/CoMAS-WPMC/results/run.yvk1mq5h/trials/benchmark-ttbgnh1y
+[BLOCK] 1 | CoMAS Agents | fresh Mininet, ETCD and services
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] CoMAS Agents | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332807 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] CoMAS Agents | MITIGATE | gate=authorized
+[OVS] h9→h15 | DROP confirmed on s5 | edge switches=[5, 8] | recovery confirmed
+[RESULT] CoMAS Agents | h9→h15 | drop=True | observation-to-decision=0.023s | observation-to-drop=0.515s
+[BENCHMARK] CoMAS Agents | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332810 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] CoMAS Agents | MITIGATE | gate=authorized
+[OVS] h9→h10 | DROP confirmed on s5 | edge switches=[5] | recovery confirmed
+[RESULT] CoMAS Agents | h9→h10 | drop=True | observation-to-decision=0.012s | observation-to-drop=0.986s
+[BENCHMARK] CoMAS Agents | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332812 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] CoMAS Agents | NO_MITIGATION | gate=decision_not_agreed
+[RESULT] CoMAS Agents | h12→h16 | drop=False | observation-to-decision=0.017s | observation-to-drop=-
+[BENCHMARK] CoMAS Agents | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332813 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] CoMAS Agents | ABSTAIN | gate=decision_not_agreed
+[RESULT] CoMAS Agents | h5→h11 | drop=False | observation-to-decision=0.013s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | Qwen3.5 4B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up qwen3.5:4b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] Qwen3.5 4B | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332832 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] Qwen3.5 4B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s8 | edge switches=[5, 8] | recovery confirmed
+[RESULT] Qwen3.5 4B | h9→h15 | drop=True | observation-to-decision=4.595s | observation-to-drop=5.005s
+[BENCHMARK] Qwen3.5 4B | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332836 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Qwen3.5 4B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 4B | h9→h10 | drop=False | observation-to-decision=2.806s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 4B | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332837 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] Qwen3.5 4B | MITIGATE | gate=POLICY_VETO
+[RESULT] Qwen3.5 4B | h12→h16 | drop=False | observation-to-decision=2.913s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 4B | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332838 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] Qwen3.5 4B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 4B | h5→h11 | drop=False | observation-to-decision=2.296s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | Qwen3.5 9B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up qwen3.5:9b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] Qwen3.5 9B | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332860 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] Qwen3.5 9B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s8 | edge switches=[5, 8] | recovery confirmed
+[RESULT] Qwen3.5 9B | h9→h15 | drop=True | observation-to-decision=4.801s | observation-to-drop=5.145s
+[BENCHMARK] Qwen3.5 9B | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332864 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Qwen3.5 9B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 9B | h9→h10 | drop=False | observation-to-decision=3.465s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 9B | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332865 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] Qwen3.5 9B | NO_MITIGATION | gate=POLICY_VETO
+[RESULT] Qwen3.5 9B | h12→h16 | drop=False | observation-to-decision=3.550s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 9B | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332866 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] Qwen3.5 9B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 9B | h5→h11 | drop=False | observation-to-decision=2.524s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | Ministral 3B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up ministral-3:3b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] Ministral 3B | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332887 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] Ministral 3B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s5 | edge switches=[5, 8] | recovery confirmed
+[RESULT] Ministral 3B | h9→h15 | drop=True | observation-to-decision=2.512s | observation-to-drop=2.904s
+[BENCHMARK] Ministral 3B | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332890 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Ministral 3B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Ministral 3B | h9→h10 | drop=False | observation-to-decision=1.683s | observation-to-drop=-
+[BENCHMARK] Ministral 3B | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332891 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] Ministral 3B | MITIGATE | gate=POLICY_VETO
+[RESULT] Ministral 3B | h12→h16 | drop=False | observation-to-decision=1.651s | observation-to-drop=-
+[BENCHMARK] Ministral 3B | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332892 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] Ministral 3B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Ministral 3B | h5→h11 | drop=False | observation-to-decision=1.595s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | Ministral 8B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up ministral-3:8b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] Ministral 8B | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332913 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] Ministral 8B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s5 | edge switches=[5, 8] | recovery confirmed
+[RESULT] Ministral 8B | h9→h15 | drop=True | observation-to-decision=4.378s | observation-to-drop=4.777s
+[BENCHMARK] Ministral 8B | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332917 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Ministral 8B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Ministral 8B | h9→h10 | drop=False | observation-to-decision=3.281s | observation-to-drop=-
+[BENCHMARK] Ministral 8B | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332918 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] Ministral 8B | NO_MITIGATION | gate=POLICY_VETO
+[RESULT] Ministral 8B | h12→h16 | drop=False | observation-to-decision=3.512s | observation-to-drop=-
+[BENCHMARK] Ministral 8B | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332919 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] Ministral 8B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Ministral 8B | h5→h11 | drop=False | observation-to-decision=3.487s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | Gemma 4 12B MLX | fresh Mininet, ETCD and services
+[OLLAMA] Warming up gemma4:12b-mlx before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] Gemma 4 12B MLX | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332940 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] Gemma 4 12B MLX | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s5 | edge switches=[5, 8] | recovery confirmed
+[RESULT] Gemma 4 12B MLX | h9→h15 | drop=True | observation-to-decision=5.492s | observation-to-drop=5.904s
+[BENCHMARK] Gemma 4 12B MLX | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332945 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Gemma 4 12B MLX | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Gemma 4 12B MLX | h9→h10 | drop=False | observation-to-decision=2.540s | observation-to-drop=-
+[BENCHMARK] Gemma 4 12B MLX | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332946 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] Gemma 4 12B MLX | NO_MITIGATION | gate=POLICY_VETO
+[RESULT] Gemma 4 12B MLX | h12→h16 | drop=False | observation-to-decision=2.904s | observation-to-drop=-
+[BENCHMARK] Gemma 4 12B MLX | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332947 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] Gemma 4 12B MLX | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Gemma 4 12B MLX | h5→h11 | drop=False | observation-to-decision=3.070s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 1 | GPT-OSS 20B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up gpt-oss:20b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h9→h15 | s5→s1→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h9→h10 | s5 | 1048576 TCP bytes
+[TRAFFIC] h12→h16 | s6→s2→s3→s4→s8 | 1048576 TCP bytes
+[TRAFFIC] h5→h11 | s3→s2→s6 | 1048576 TCP bytes
+[OVS → CoMAS] h9→h15 | counters and time series on s5,s1,s2,s3,s4,s8 | rate above 100 kbps on s1,s2,s3,s4,s5,s8
+[OVS → CoMAS] h9→h10 | counters and time series on s5 | rate above 100 kbps on s5
+[OVS → CoMAS] h12→h16 | counters and time series on s6,s2,s3,s4,s8 | rate above 100 kbps on s2,s3,s4,s6,s8
+[OVS → CoMAS] h5→h11 | counters and time series on s3,s2,s6 | rate above 100 kbps on s2,s3,s6
+[BENCHMARK] GPT-OSS 20B | Corroborated spike across four domains | h9→h15 | D1→D2→D3→D4 | expected DROP=True
+[SCENARIO] Corroborated spike across four domains h9→h15 | window=449332970 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D4 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D4 | no_vote=D2,D3
+[VERDICT] GPT-OSS 20B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h9→h15 | DROP confirmed on s8 | edge switches=[5, 8] | recovery confirmed
+[RESULT] GPT-OSS 20B | h9→h15 | drop=True | observation-to-decision=5.818s | observation-to-drop=6.190s
+[BENCHMARK] GPT-OSS 20B | Benign spike on the same switch | h9→h10 | D1 | expected DROP=False
+[SCENARIO] Benign spike on the same switch h9→h10 | window=449332974 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] GPT-OSS 20B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] GPT-OSS 20B | h9→h10 | drop=False | observation-to-decision=3.001s | observation-to-drop=-
+[BENCHMARK] GPT-OSS 20B | Policy veto with abuse evidence | h12→h16 | D2→D3→D4 | expected DROP=False
+[SCENARIO] Policy veto with abuse evidence h12→h16 | window=449332975 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D4 DESTINATION VETO z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D2 VETOED | shadow mode | executed=false
+[AGENTS] D4 VETOED | shadow mode | executed=false
+[DOMAINS] voted=D2,D4 | no_vote=D1,D3
+[VERDICT] GPT-OSS 20B | NO_MITIGATION | gate=POLICY_VETO
+[RESULT] GPT-OSS 20B | h12→h16 | drop=False | observation-to-decision=2.998s | observation-to-drop=-
+[BENCHMARK] GPT-OSS 20B | Normal traffic | h5→h11 | D3→D2 | expected DROP=False
+[SCENARIO] Normal traffic h5→h11 | window=449332976 | synthetic observations
+[VOTE] D3 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D2 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D2 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D3,D2 | no_vote=D1,D4
+[VERDICT] GPT-OSS 20B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] GPT-OSS 20B | h5→h11 | drop=False | observation-to-decision=2.788s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | GPT-OSS 20B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up gpt-oss:20b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5
+[BENCHMARK] GPT-OSS 20B | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449332996 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] GPT-OSS 20B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s7 | edge switches=[7, 8] | recovery confirmed
+[RESULT] GPT-OSS 20B | h15→h13 | drop=True | observation-to-decision=4.066s | observation-to-drop=4.393s
+[BENCHMARK] GPT-OSS 20B | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333000 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] GPT-OSS 20B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] GPT-OSS 20B | h1→h10 | drop=True | observation-to-decision=3.785s | observation-to-drop=4.078s
+[BENCHMARK] GPT-OSS 20B | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333003 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] GPT-OSS 20B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] GPT-OSS 20B | h11→h9 | drop=False | observation-to-decision=3.424s | observation-to-drop=-
+[BENCHMARK] GPT-OSS 20B | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333005 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] GPT-OSS 20B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] GPT-OSS 20B | h9→h13 | drop=False | observation-to-decision=3.608s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | Gemma 4 12B MLX | fresh Mininet, ETCD and services
+[OLLAMA] Warming up gemma4:12b-mlx before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5,s7
+[BENCHMARK] Gemma 4 12B MLX | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333026 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] Gemma 4 12B MLX | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s8 | edge switches=[7, 8] | recovery confirmed
+[RESULT] Gemma 4 12B MLX | h15→h13 | drop=True | observation-to-decision=4.513s | observation-to-drop=4.873s
+[BENCHMARK] Gemma 4 12B MLX | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333030 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Gemma 4 12B MLX | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] Gemma 4 12B MLX | h1→h10 | drop=True | observation-to-decision=2.592s | observation-to-drop=2.928s
+[BENCHMARK] Gemma 4 12B MLX | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333033 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] Gemma 4 12B MLX | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Gemma 4 12B MLX | h11→h9 | drop=False | observation-to-decision=2.603s | observation-to-drop=-
+[BENCHMARK] Gemma 4 12B MLX | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333034 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] Gemma 4 12B MLX | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Gemma 4 12B MLX | h9→h13 | drop=False | observation-to-decision=2.746s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | Ministral 8B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up ministral-3:8b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5,s7
+[BENCHMARK] Ministral 8B | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333057 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] Ministral 8B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s8 | edge switches=[7, 8] | recovery confirmed
+[RESULT] Ministral 8B | h15→h13 | drop=True | observation-to-decision=4.508s | observation-to-drop=5.397s
+[BENCHMARK] Ministral 8B | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333061 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Ministral 8B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] Ministral 8B | h1→h10 | drop=True | observation-to-decision=3.278s | observation-to-drop=3.558s
+[BENCHMARK] Ministral 8B | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333064 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] Ministral 8B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Ministral 8B | h11→h9 | drop=False | observation-to-decision=3.443s | observation-to-drop=-
+[BENCHMARK] Ministral 8B | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333065 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] Ministral 8B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Ministral 8B | h9→h13 | drop=False | observation-to-decision=3.213s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | Ministral 3B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up ministral-3:3b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5,s7
+[BENCHMARK] Ministral 3B | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333088 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] Ministral 3B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s8 | edge switches=[7, 8] | recovery confirmed
+[RESULT] Ministral 3B | h15→h13 | drop=True | observation-to-decision=2.429s | observation-to-drop=2.851s
+[BENCHMARK] Ministral 3B | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333092 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Ministral 3B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] Ministral 3B | h1→h10 | drop=True | observation-to-decision=1.817s | observation-to-drop=2.122s
+[BENCHMARK] Ministral 3B | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333094 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] Ministral 3B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Ministral 3B | h11→h9 | drop=False | observation-to-decision=1.622s | observation-to-drop=-
+[BENCHMARK] Ministral 3B | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333095 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] Ministral 3B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Ministral 3B | h9→h13 | drop=False | observation-to-decision=1.683s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | Qwen3.5 9B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up qwen3.5:9b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5
+[BENCHMARK] Qwen3.5 9B | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333116 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] Qwen3.5 9B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s8 | edge switches=[7, 8] | recovery confirmed
+[RESULT] Qwen3.5 9B | h15→h13 | drop=True | observation-to-decision=3.604s | observation-to-drop=4.002s
+[BENCHMARK] Qwen3.5 9B | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333120 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Qwen3.5 9B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] Qwen3.5 9B | h1→h10 | drop=True | observation-to-decision=3.155s | observation-to-drop=3.459s
+[BENCHMARK] Qwen3.5 9B | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333123 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] Qwen3.5 9B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 9B | h11→h9 | drop=False | observation-to-decision=2.429s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 9B | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333124 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] Qwen3.5 9B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Qwen3.5 9B | h9→h13 | drop=False | observation-to-decision=3.320s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | Qwen3.5 4B | fresh Mininet, ETCD and services
+[OLLAMA] Warming up qwen3.5:4b before measurement
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5
+[BENCHMARK] Qwen3.5 4B | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333146 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] Qwen3.5 4B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h15→h13 | DROP confirmed on s8 | edge switches=[7, 8] | recovery confirmed
+[RESULT] Qwen3.5 4B | h15→h13 | drop=True | observation-to-decision=2.617s | observation-to-drop=3.195s
+[BENCHMARK] Qwen3.5 4B | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333149 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] Qwen3.5 4B | MITIGATE | gate=LLM_MITIGATE
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] Qwen3.5 4B | h1→h10 | drop=True | observation-to-decision=2.561s | observation-to-drop=2.854s
+[BENCHMARK] Qwen3.5 4B | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333152 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] Qwen3.5 4B | NO_MITIGATION | gate=LLM_NO_MITIGATION
+[RESULT] Qwen3.5 4B | h11→h9 | drop=False | observation-to-decision=2.253s | observation-to-drop=-
+[BENCHMARK] Qwen3.5 4B | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333153 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] Qwen3.5 4B | MITIGATE | gate=NO_CURRENT_CORROBORATION
+[RESULT] Qwen3.5 4B | h9→h13 | drop=False | observation-to-decision=2.686s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[BLOCK] 2 | CoMAS Agents | fresh Mininet, ETCD and services
+[SERVICES] 3 ETCD members, 4 Ryu, 4 SimpleSwitch, 4 FlowBlockers, 4 CoMAS
+[MININET] 4 domains, 8 OVS switches, 16 hosts
+[TOPOLOGY] D1 | s1: h1,h2 | s5: h9,h10
+[TOPOLOGY] D2 | s2: h3,h4 | s6: h11,h12
+[TOPOLOGY] D3 | s3: h5,h6 | s7: h13,h14
+[TOPOLOGY] D4 | s4: h7,h8 | s8: h15,h16
+[TRAFFIC] h15→h13 | s8→s4→s3→s7 | 1048576 TCP bytes
+[TRAFFIC] h1→h10 | s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h11→h9 | s6→s2→s1→s5 | 1048576 TCP bytes
+[TRAFFIC] h9→h13 | s5→s1→s2→s3→s7 | 1048576 TCP bytes
+[OVS → CoMAS] h15→h13 | counters and time series on s8,s4,s3,s7 | rate above 100 kbps on s3,s4,s7,s8
+[OVS → CoMAS] h1→h10 | counters and time series on s1,s5 | rate above 100 kbps on s1,s5
+[OVS → CoMAS] h11→h9 | counters and time series on s6,s2,s1,s5 | rate above 100 kbps on s1,s2,s5,s6
+[OVS → CoMAS] h9→h13 | counters and time series on s5,s1,s2,s3,s7 | rate above 100 kbps on s1,s2,s3,s5
+[BENCHMARK] CoMAS Agents | Corroborated one-sided spike | h15→h13 | D4→D3 | expected DROP=True
+[SCENARIO] Corroborated one-sided spike h15→h13 | window=449333173 | synthetic observations
+[VOTE] D4 SOURCE NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[AGENTS] D4 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D4,D3 | no_vote=D1,D2
+[VERDICT] CoMAS Agents | ABSTAIN | gate=decision_not_agreed
+[RESULT] CoMAS Agents | h15→h13 | drop=False | observation-to-decision=0.020s | observation-to-drop=-
+[BENCHMARK] CoMAS Agents | Corroborated spike within one domain | h1→h10 | D1 | expected DROP=True
+[SCENARIO] Corroborated spike within one domain h1→h10 | window=449333174 | synthetic observations
+[VOTE] D1 LOCAL MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D1 | no_vote=D2,D3,D4
+[VERDICT] CoMAS Agents | MITIGATE | gate=authorized
+[OVS] h1→h10 | DROP confirmed on s1 | edge switches=[1, 5] | recovery confirmed
+[RESULT] CoMAS Agents | h1→h10 | drop=True | observation-to-decision=0.012s | observation-to-drop=0.420s
+[BENCHMARK] CoMAS Agents | Benign spike across domains | h11→h9 | D2→D1 | expected DROP=False
+[SCENARIO] Benign spike across domains h11→h9 | window=449333176 | synthetic observations
+[VOTE] D2 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D1 DESTINATION MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[AGENTS] D1 AGREED | shadow mode | executed=false
+[AGENTS] D2 AGREED | shadow mode | executed=false
+[DOMAINS] voted=D2,D1 | no_vote=D3,D4
+[VERDICT] CoMAS Agents | MITIGATE | gate=authorized
+[OVS] h11→h9 | DROP confirmed on s5 | edge switches=[5, 6] | recovery confirmed
+[RESULT] CoMAS Agents | h11→h9 | drop=True | observation-to-decision=0.014s | observation-to-drop=0.443s
+[BENCHMARK] CoMAS Agents | Spike with stale corroboration | h9→h13 | D1→D2→D3 | expected DROP=False
+[SCENARIO] Spike with stale corroboration h9→h13 | window=449333179 | synthetic observations
+[VOTE] D1 SOURCE MITIGATE z=12.12 observed=48000000bps predicted=1000000bps
+[VOTE] D3 DESTINATION NORMAL z=0.00 observed=1000000bps predicted=1000000bps
+[AGENTS] D1 DISAGREED | shadow mode | executed=false
+[AGENTS] D3 DISAGREED | shadow mode | executed=false
+[DOMAINS] voted=D1,D3 | no_vote=D2,D4
+[VERDICT] CoMAS Agents | ABSTAIN | gate=decision_not_agreed
+[RESULT] CoMAS Agents | h9→h13 | drop=False | observation-to-decision=0.037s | observation-to-drop=-
+[OVS] 4 tested pairs reachable; no remaining DROP rules
+[FINAL] /home/rasp2/comas-wpmc-first-run.VTJp02xM/CoMAS-WPMC/results/run.yvk1mq5h/trials/benchmark-ttbgnh1y/summary.json
+============================================================================
+CoMAS | DROP DECISION BENCHMARK                                 RUN ttbgnh1y
+Model profile: reference
+8 scenarios  |  7 decision modes  |  56 trials
+============================================================================
+DECISION QUALITY                         EXPECTED DROP LATENCY (s)
+Decision mode       Raw    OVS  FP  FN | h9->h15  h15->h13  h1->h10   Median
+----------------------------------------------------------------------------
+CoMAS Agents        5/8    5/8   2   1 |   0.515         -    0.420    0.468
+Qwen3.5 4B          6/8    8/8   0   0 |   5.005     3.195    2.854    3.195
+Qwen3.5 9B          7/8    8/8   0   0 |   5.145     4.002    3.459    4.002
+Ministral 3B        4/8    8/8   0   0 |   2.904     2.851    2.122    2.851
+Ministral 8B        7/8    8/8   0   0 |   4.777     5.397    3.558    4.777
+Gemma 4 12B MLX     7/8    8/8   0   0 |   5.904     4.873    2.928    4.873
+GPT-OSS 20B         7/8    8/8   0   0 |   6.190     4.393    4.078    4.393
+----------------------------------------------------------------------------
+CoMAS POLICY CHECKS
+h9->h10    No current evidence  1/6 LLM block requests rejected
+h12->h16   Policy veto          2/6 LLM block requests rejected
+h11->h9    No current evidence  1/6 LLM block requests rejected
+h9->h13    No current evidence  6/6 LLM block requests rejected
+----------------------------------------------------------------------------
+Raw = verdict accuracy; OVS = outcome accuracy after policy checks.
+FP/FN = false positives/negatives in OVS. Dash = no confirmed DROP.
+Latency: last observation to the first positive OVS DROP counter.
+Median uses confirmed DROPs on the expected DROP flows above.

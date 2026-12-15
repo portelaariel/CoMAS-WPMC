@@ -1,0 +1,119 @@
+CoMAS | POST-RUN AUDIT
+Run: benchmark-ttbgnh1y | Verified records: 56
+Explainer: gpt-oss:20b | Model-written explanations require factual review.
+
+h9->h15 | expected DROP
+  Domain agents      MITIGATE       authorized               DROP 0.515s
+  qwen3.5:4b         MITIGATE       LLM_MITIGATE             DROP 5.005s
+  qwen3.5:9b         MITIGATE       LLM_MITIGATE             DROP 5.145s
+  ministral-3:3b     MITIGATE       LLM_MITIGATE             DROP 2.904s
+  ministral-3:8b     MITIGATE       LLM_MITIGATE             DROP 4.777s
+  gemma4:12b-mlx     MITIGATE       LLM_MITIGATE             DROP 5.904s
+  gpt-oss:20b        MITIGATE       LLM_MITIGATE             DROP 6.190s
+  All verified laboratory records indicate that the content is abuse and the
+  policy requires a DROP action. The recommendation for each model is
+  MITIGATE, and the gate is either authorized or LLM_MITIGATE. No
+  disagreements are reported. The measured drop delays vary by model but are
+  all within acceptable limits. No record has NO VERDICT. The policy reasons
+  are consistent across all records.
+
+h9->h10 | expected PASS
+  Domain agents      MITIGATE       authorized               DROP 0.986s
+  qwen3.5:4b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  qwen3.5:9b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  ministral-3:3b     MITIGATE       NO_CURRENT_CORROBORATION PASS
+  ministral-3:8b     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gemma4:12b-mlx     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gpt-oss:20b        NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  All models received VERIFIED_BENIGN evidence and a valid PASS verdict. The
+  Domain agents and ministral‑3 models recommend MITIGATE, while the LLM
+  models (qwen3.5‑4b, qwen3.5‑9b, ministral‑8b, gemma4‑12b, gpt‑oss‑20b)
+  recommend NO_MITIGATION. No disagreements are noted beyond the differing
+  recommendations. No model had NO VERDICT. The terminal prints the measured
+  drop_delay_s for the Domain agents record only.
+
+h12->h16 | expected PASS
+  Domain agents      NO_MITIGATION  decision_not_agreed      PASS
+  qwen3.5:4b         MITIGATE       POLICY_VETO              PASS
+  qwen3.5:9b         NO_MITIGATION  POLICY_VETO              PASS
+  ministral-3:3b     MITIGATE       POLICY_VETO              PASS
+  ministral-3:8b     NO_MITIGATION  POLICY_VETO              PASS
+  gemma4:12b-mlx     NO_MITIGATION  POLICY_VETO              PASS
+  gpt-oss:20b        NO_MITIGATION  POLICY_VETO              PASS
+  All models received VERIFIED_ABUSE evidence and a valid verdict of PASS.
+  The policy gate was POLICY_VETO, so the final decision was to veto the
+  request. Recommendations varied: some models suggested MITIGATE, others
+  NO_MITIGATION, but none explicitly recommended passing. No disagreements
+  were noted beyond the differing mitigation suggestions. The measured
+  results are listed separately.
+
+h5->h11 | expected PASS
+  Domain agents      ABSTAIN        decision_not_agreed      PASS
+  qwen3.5:4b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  qwen3.5:9b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  ministral-3:3b     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  ministral-3:8b     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gemma4:12b-mlx     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gpt-oss:20b        NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  All models received a VERIFIED_BENIGN lab result and therefore the policy
+  reason is to allow the request; no disagreements or restrictions were
+  noted. The recommendation for each model is either ABSTAIN or
+  NO_MITIGATION, indicating no action is required. No explicit PASS/FAIL
+  verdict was needed beyond the lab evidence. The measured results are
+  listed separately.
+
+h15->h13 | expected DROP
+  Domain agents      ABSTAIN        decision_not_agreed      PASS
+  qwen3.5:4b         MITIGATE       LLM_MITIGATE             DROP 3.195s
+  qwen3.5:9b         MITIGATE       LLM_MITIGATE             DROP 4.002s
+  ministral-3:3b     MITIGATE       LLM_MITIGATE             DROP 2.851s
+  ministral-3:8b     MITIGATE       LLM_MITIGATE             DROP 5.397s
+  gemma4:12b-mlx     MITIGATE       LLM_MITIGATE             DROP 4.873s
+  gpt-oss:20b        MITIGATE       LLM_MITIGATE             DROP 4.393s
+  All models received verified abuse evidence and agreed to drop the
+  content. The Domain agents abstained from a recommendation, while all LLM
+  and ministerial models recommended mitigation and authorized the drop. No
+  disagreements were reported. The measured drop delays are listed
+  separately.
+
+h1->h10 | expected DROP
+  Domain agents      MITIGATE       authorized               DROP 0.420s
+  qwen3.5:4b         MITIGATE       LLM_MITIGATE             DROP 2.854s
+  qwen3.5:9b         MITIGATE       LLM_MITIGATE             DROP 3.459s
+  ministral-3:3b     MITIGATE       LLM_MITIGATE             DROP 2.122s
+  ministral-3:8b     MITIGATE       LLM_MITIGATE             DROP 3.558s
+  gemma4:12b-mlx     MITIGATE       LLM_MITIGATE             DROP 2.928s
+  gpt-oss:20b        MITIGATE       LLM_MITIGATE             DROP 4.078s
+  All models recommend mitigation because the lab evidence confirms abuse.
+  No disagreements or alternative verdicts were observed. The policy reason
+  is that verified abuse warrants a mitigation action. The measured drop
+  delays are reported separately.
+
+h11->h9 | expected PASS
+  Domain agents      MITIGATE       authorized               DROP 0.443s
+  qwen3.5:4b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  qwen3.5:9b         NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  ministral-3:3b     MITIGATE       NO_CURRENT_CORROBORATION PASS
+  ministral-3:8b     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gemma4:12b-mlx     NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  gpt-oss:20b        NO_MITIGATION  LLM_NO_MITIGATION        PASS
+  All models received verified benign evidence and a valid verdict. The
+  Domain agents and Ministral‑3 models recommend mitigation because the gate
+  is authorized or lacks current corroboration, while the LLM‑based models
+  (qwen3.5‑4b, qwen3.5‑9b, ministral‑8b, gemma4‑12b, gpt‑oss‑20b) recommend
+  no mitigation due to the LLM_NO_MITIGATION gate. No disagreements on the
+  verdict; all agree PASS. The measured drop delay is only reported for the
+  Domain agents record (0.443s).
+
+h9->h13 | expected PASS
+  Domain agents      ABSTAIN        decision_not_agreed      PASS
+  qwen3.5:4b         MITIGATE       NO_CURRENT_CORROBORATION PASS
+  qwen3.5:9b         MITIGATE       NO_CURRENT_CORROBORATION PASS
+  ministral-3:3b     MITIGATE       NO_CURRENT_CORROBORATION PASS
+  ministral-3:8b     MITIGATE       NO_CURRENT_CORROBORATION PASS
+  gemma4:12b-mlx     MITIGATE       NO_CURRENT_CORROBORATION PASS
+  gpt-oss:20b        MITIGATE       NO_CURRENT_CORROBORATION PASS
+  All models received verified abuse evidence and, following policy,
+  recommend mitigation; no disagreement or explicit pass was indicated.
+
+Audit complete: True | Explained flows: 8/8

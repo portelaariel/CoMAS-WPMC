@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-08-04T20:44:16.754162+00:00",
+  "detector": {
+    "drop_z_threshold": 20.0,
+    "residual_center": 0.0,
+    "residual_scale": 0.3193974597524902,
+    "score": "asymmetric_robust_z",
+    "spike_z_threshold": 5.0,
+    "z_threshold": 5.0
+  },
+  "holt": {
+    "alpha": 0.9,
+    "beta": 0.0,
+    "transform": "log1p"
+  },
+  "model_type": "holt_residual",
+  "runtime": {
+    "series_priming_samples": 2
+  },
+  "schema_version": 3,
+  "training": {
+    "dataset_sha256": "de068b020925a040d001265041fe0601b8baa8408218b4fe16121ec2c1c469fe",
+    "metrics": {
+      "precision": 0.944793
+    },
+    "input": {
+      "sample_interval_s": 2.0
+    }
+  }
+}

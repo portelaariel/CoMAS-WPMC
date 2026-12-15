@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the companion paper listed in the references."
+title: "CoMAS-WPMC"
+type: software
+authors:
+  - family-names: Portela
+    given-names: "Ariel L. C."
+license: Apache-2.0
+references:
+  - type: conference-paper
+    title: "Forecast-Assisted Multi-Agent DDoS Detection and Mitigation in Multi-Domain SDN"
+    scope: "Describes the multi-domain detection and mitigation approach on which the benchmark builds."
+    authors:
+      - family-names: Portela
+        given-names: "Ariel L. C."
+      - family-names: "dos Santos"
+        given-names: "João Victor"
+      - family-names: Mesquita
+        given-names: "Maria C."
+      - family-names: Davoli
+        given-names: Gianluca
+      - family-names: Gomes
+        given-names: "Rafael L."

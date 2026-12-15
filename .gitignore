@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+results/
+logs/
+*.log
+*.ndjson
+*.pcap
+*.pcapng
+.env
+.env.*
+Local-only/

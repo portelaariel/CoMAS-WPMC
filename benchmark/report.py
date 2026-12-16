@@ -2,7 +2,7 @@
 from itertools import combinations
 from statistics import median
 
-from modes import ACTORS, AGENT_ACTOR, GEMMA_LABEL, GEMMA_VARIANTS, PROFILE
+from modes import ACTORS, AGENT_ACTOR
 from topology_spec import label
 
 
@@ -12,7 +12,7 @@ DISPLAY_NAMES = {
     "llm_9b": "Qwen3.5 9B",
     "ministral_3b": "Ministral 3B",
     "ministral_8b": "Ministral 8B",
-    "gemma4_12b": GEMMA_LABEL,
+    "gemma4_12b": "Gemma 4 12B",
     "gpt_oss_20b": "GPT-OSS 20B",
 }
 
@@ -97,18 +97,19 @@ def render_report(result, run_id=None):
     if run_id:
         short_id = run_id.removeprefix("benchmark-")
         title = f"{title:<{size - len(short_id) - 4}}RUN {short_id}"
-    profile = result.get("model_profile", PROFILE)
-    labels = {**DISPLAY_NAMES, "gemma4_12b": GEMMA_VARIANTS[profile][1]}
-    rows = [
-        "=" * size,
-        title,
-        f"Model profile: {profile}",
+    rows = ["=" * size, title]
+    gemma_tag = result.get("model_names", {}).get("gemma4_12b")
+    if gemma_tag:
+        rows.append(f"Gemma 4 model: {gemma_tag}")
+    elif result.get("model_profile"):
+        rows.append(f"Recorded model profile: {result['model_profile']}")
+    rows.extend([
         f"{cases} scenarios  |  {len(ACTORS)} decision modes  |  {cases * len(ACTORS)} trials",
         "=" * size,
         "DECISION QUALITY".ljust(sum(widths) + 2 * (len(widths) - 1) + 3) + "EXPECTED DROP LATENCY (s)",
         columns,
         "-" * size,
-    ]
+    ])
     for actor in ACTORS:
         scores = result[actor]
         times = [row[actor]["timings"]["last_observation_to_drop_s"]
@@ -116,7 +117,7 @@ def render_report(result, run_id=None):
         confirmed = [seconds for seconds in times if seconds is not None]
         latency = times + [median(confirmed) if confirmed else None]
         rows.append(table_row(
-            (labels[actor], f"{scores['raw_correct']}/{cases}", f"{scores['outcome_correct']}/{cases}",
+            (DISPLAY_NAMES[actor], f"{scores['raw_correct']}/{cases}", f"{scores['outcome_correct']}/{cases}",
              scores["false_positives"], scores["false_negatives"]),
             [f"{seconds:.3f}" if seconds is not None else "-" for seconds in latency],
         ))

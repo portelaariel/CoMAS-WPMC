@@ -16,7 +16,7 @@ import urllib.request
 import authority as auth
 import lab as lab
 from scenarios import BLOCKS, SCENARIO_LABELS
-from modes import MODELS, ORDERS, PROFILE
+from modes import MODELS, ORDERS
 from preflight import ollama_inventory
 from ovs_measurement import wait_file
 from policy import authorize_for
@@ -322,7 +322,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         started = time.monotonic_ns()
         protocol = {
-            **source, "model_profile": PROFILE,
+            **source,
             "models": builds, "ollama_version": ollama_version,
             "max_generation_tokens": 256, "images": lab.MODELS,
             "environment": json.loads(Path(os.environ["WPMC_ENVIRONMENT"]).read_text())
@@ -371,7 +371,7 @@ def main():
         lab.require(len(observations) == len(CASES) * len(orders[0]),
                     "The benchmark has missing trials")
         summary = compare(observations)
-        summary["model_profile"] = PROFILE
+        summary["model_names"] = {actor: model["name"] for actor, model in builds.items()}
         elapsed = (time.monotonic_ns() - started) / auth.NS
         if args.resume:
             summary["resume_wall_s"] = elapsed

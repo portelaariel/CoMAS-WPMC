@@ -11,7 +11,6 @@ for option in "$@"; do
     --evidence-only) audit_options+=(--evidence-only) ;;
     --help|-h)
       printf '%s\n' 'Usage: bash scripts/run_wpmc.sh [--check] [--evidence-only]' \
-        'WPMC_PROFILE=reference|portable selects the model set.' \
         '--check validates the host and model endpoint without running the benchmark.' \
         '--evidence-only skips model-written explanations after the benchmark.'
       exit 0
@@ -25,7 +24,6 @@ for tool in docker ovs-vsctl ovs-ofctl mn iperf3 ip ping python3 flock sudo; do
 done
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else "Python 3.9 or newer is required.")'
 url="${WPMC_OLLAMA_URL:-http://127.0.0.1:11434}"
-export WPMC_PROFILE="${WPMC_PROFILE:-reference}"
 export PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}"
 
 printf '\n=== HOST AND MODEL PREFLIGHT ===\n'

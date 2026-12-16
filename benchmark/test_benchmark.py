@@ -7,7 +7,7 @@ from authority import NS, prepare_packet
 from scenarios import BLOCKS
 from modes import ACTORS, ORDERS
 from policy import authorize_for
-from report import compare
+from report import compare, render_report
 from topology_spec import domain, flow, ip, voters
 
 
@@ -87,6 +87,10 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(result["llm_4b"]["outcome_correct"], 2)
         self.assertEqual(result["paired_true_drop_timings"][0]["second_minus_first_s"], 1.5)
         self.assertEqual(len(result["paired_true_drop_timings"]), 3)
+        self.assertIn("Recorded model profile: reference",
+                      render_report({**result, "model_profile": "reference"}))
+        result["model_names"] = {"gemma4_12b": "gemma4:12b-it-q4_K_M"}
+        self.assertIn("Gemma 4 model: gemma4:12b-it-q4_K_M", render_report(result))
 
 
 if __name__ == "__main__":

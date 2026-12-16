@@ -23,17 +23,20 @@ class FakeOllama:
 
 
 class PreflightTests(unittest.TestCase):
-    def test_profiles_download_different_gemma_variants(self):
+    def test_model_list_uses_the_same_gguf_build_with_previous_profile_settings(self):
         script = Path(__file__).with_name("preflight.py")
-        for profile, gemma in (("reference", "gemma4:12b-mlx"),
-                               ("portable", "gemma4:12b-it-q4_K_M")):
-            env = {**os.environ, "WPMC_PROFILE": profile}
-            result = subprocess.check_output(
-                [sys.executable, "-B", str(script), "models"], env=env, text=True,
-            ).splitlines()
-            self.assertEqual(len(result), 6)
-            self.assertEqual([name for name in result if name.startswith("gemma4:")], [gemma])
-            self.assertIn("gpt-oss:20b", result)
+        expected = ["qwen3.5:4b", "qwen3.5:9b", "ministral-3:3b", "ministral-3:8b",
+                    "gemma4:12b-it-q4_K_M", "gpt-oss:20b"]
+        for profile in (None, "reference", "portable"):
+            with self.subTest(profile=profile):
+                env = dict(os.environ)
+                env.pop("WPMC_PROFILE", None)
+                if profile is not None:
+                    env["WPMC_PROFILE"] = profile
+                result = subprocess.check_output(
+                    [sys.executable, "-B", str(script), "models"], env=env, text=True,
+                ).splitlines()
+                self.assertEqual(result, expected)
 
     def test_endpoint_is_a_valid_loopback_origin(self):
         validate_endpoint("http://127.0.0.1:21143")

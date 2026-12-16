@@ -5,7 +5,7 @@ import json
 import re
 from urllib.request import ProxyHandler, build_opener
 
-from modes import PROFILE, REQUIRED_MODELS
+from modes import REQUIRED_MODELS
 
 
 def validate_endpoint(url):
@@ -32,7 +32,8 @@ def ollama_inventory(url, *, opener=None):
         raise RuntimeError(f"Cannot read the Ollama API at {url}: {exc}") from exc
     missing = [model for model in REQUIRED_MODELS if model not in installed]
     if missing:
-        raise ValueError(f"Missing Ollama models for {PROFILE}: {', '.join(missing)}")
+        raise ValueError(f"Missing Ollama models: {', '.join(missing)}. "
+                         "Run bash scripts/pull_models.sh on the Ollama host.")
     return version, installed
 
 
@@ -48,7 +49,7 @@ def main():
         version, installed = ollama_inventory(args.ollama_url)
     except (RuntimeError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
-    print(f"Ollama {version} | {PROFILE} profile | {len(REQUIRED_MODELS)} models verified")
+    print(f"Ollama {version} | {len(REQUIRED_MODELS)} models verified")
     for name in REQUIRED_MODELS:
         print(f"  {name} | {installed[name]['digest']}")
     return 0

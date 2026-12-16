@@ -8,16 +8,13 @@ The laboratory creates four emulated domains, eight OVS switches and 16 hosts. T
 
 You need a **64-bit Linux lab host** with rootful Docker Engine and sudo access for Mininet. Use a dedicated host or a Linux VM. On macOS or Windows, run Mininet in a Linux VM or on a separate Linux machine. Ollama can run on that same Linux host or on a separate inference machine.
 
-| Model profile | Gemma variant | How to use the results |
-| --- | --- | --- |
-| `reference` (default) | `gemma4:12b-mlx` | Uses the six model tags of the reference experiment. The original experiment used Linux ARM64 on a Raspberry Pi and Ollama on an Apple Silicon Mac. |
-| `portable` | `gemma4:12b-it-q4_K_M` | Uses the same scenarios and model slots with a GGUF Gemma variant. Treat its results as a separate configuration, especially for accuracy and latency comparisons. |
+The benchmark uses the same six Ollama tags on every inference host. The Gemma slot uses the GGUF build `gemma4:12b-it-q4_K_M`. Run the model installer on the machine running Ollama.
 
 This release sends the decision prompt in English and records the prompt, its language and its hash in `protocol.json`. Model responses can differ from earlier runs that used Portuguese.
 
 The testbed runs up to 19 containers at a time, each with a 384 MiB memory limit. Plan host capacity for Mininet, Docker and the operating system as well. On the inference machine, allow about 50 GB of free storage for the model downloads and additional free memory for the largest loaded model and its context. Verify the actual memory and disk needs on your equipment. A slower inference machine can hit the decision deadline.
 
-References: [Mininet installation](https://mininet.org/download/) · [Reference Gemma variant](https://ollama.com/library/gemma4:12b-mlx) · [Portable Gemma variant](https://ollama.com/library/gemma4:12b-it-q4_K_M).
+[Mininet installation](https://mininet.org/download/) · [Gemma model on Ollama](https://ollama.com/library/gemma4:12b-it-q4_K_M)
 
 ## 2. Get the source and prepare the Linux host
 
@@ -51,15 +48,13 @@ If Docker reports a socket permission error, follow the [Docker post-installatio
 
 On the **inference machine**, install Ollama using the official [Linux](https://docs.ollama.com/linux), [macOS](https://docs.ollama.com/macos) or [Windows](https://docs.ollama.com/windows) instructions. Open the app or start the Ollama service. When there is no service already running, start `ollama serve` in a separate terminal.
 
-On a machine with Bash and a copy of this repository, download all models for the chosen profile:
+On the inference machine, download the six models from a copy of this repository:
 
 ```bash
-bash scripts/pull_models.sh reference
-# For the GGUF variant, use:
-# bash scripts/pull_models.sh portable
+bash scripts/pull_models.sh
 ```
 
-You can also run `ollama pull <model>` for each tag manually. Both profiles use `qwen3.5:4b`, `qwen3.5:9b`, `ministral-3:3b`, `ministral-3:8b`, and `gpt-oss:20b`. Add `gemma4:12b-mlx` for `reference` or `gemma4:12b-it-q4_K_M` for `portable`. GPT-OSS 20B also generates the post-run explanations.
+The installer uses `qwen3.5:4b`, `qwen3.5:9b`, `ministral-3:3b`, `ministral-3:8b`, `gemma4:12b-it-q4_K_M`, and `gpt-oss:20b`. GPT-OSS 20B also generates the post-run explanations.
 
 Verify the service from the inference machine:
 
@@ -88,13 +83,10 @@ If Ollama runs on the Linux lab host itself, use the default endpoint `http://12
 
 ## 4. Check the installation and run the benchmark
 
-On the Linux lab host, enter the cloned repository. Use the profile that matches the model downloads:
+On the Linux lab host, enter the cloned repository and run the checks and benchmark:
 
 ```bash
 cd CoMAS-WPMC
-export WPMC_PROFILE=reference
-# Set WPMC_PROFILE=portable if you downloaded the GGUF profile.
-
 PYTHONPATH=. python3 -B -m unittest discover -s benchmark -p 'test_*.py'
 PYTHONPATH=. python3 -B benchmark/launch.py --plan
 bash scripts/run_wpmc.sh --check
@@ -120,15 +112,15 @@ The terminal prints the path to a new directory under `results/run.*/`:
 | `benchmark.txt` and `audit.txt` | The scorecard and audit in separate files |
 | `benchmark.log` | Live benchmark output |
 | `environment.json` and `images.json` | Linux architecture and kernel, local tool versions and Docker image IDs |
-| `trials/benchmark-*/protocol.json` | Source commit and working tree state, model profile and digests, Ollama version, model decision prompt, prompt language, prompt hash and trial order |
-| `trials/benchmark-*/summary.json` | Per-scenario outcomes, scores and timing |
+| `trials/benchmark-*/protocol.json` | Source commit and working tree state, exact model names and digests, Ollama version, model decision prompt, prompt language, prompt hash and trial order |
+| `trials/benchmark-*/summary.json` | Model names, per-scenario outcomes, scores and timing |
 | `trials/benchmark-*/block-*/trial-*.json` | Raw recommendation, policy verdict, OVS observation and timings for each trial |
 | `trials/benchmark-*/explanation-audit.ndjson` | Verified trial records and generated explanations or per-flow explanation errors |
 | `trials/benchmark-*/evidence-audit.ndjson` | Verified trial records when running with `--evidence-only` |
 
 **Raw** scores the recommendation. **OVS** scores the actual data-plane outcome. A false positive is a confirmed DROP when the expected outcome was PASS. A false negative is a missing DROP when one was expected. Drop latency runs from the last observation to the first positive OVS counter on the matching rule. A dash means no DROP was confirmed for that trial. The median uses confirmed DROPs on cases where a DROP was expected.
 
-For an article, report the exact commit, model profile, model digests, Ollama version, both machines' hardware, and Docker image IDs. A different Gemma variant, inference device or network can change model outputs and latency. Review model-written explanations against the trial records.
+For an article, report the exact commit, model names and digests, Ollama version, both machines' hardware, and Docker image IDs. The published result files record an earlier run with a different Gemma build. Model variants, inference devices and networks can change verdicts and latency. Review model-written explanations against the trial records.
 
 For runs with local changes, make the corresponding source revision available. The recorded `source_tree_sha256` identifies the local files used for the run.
 
@@ -139,7 +131,7 @@ For runs with local changes, make the corresponding source revision available. T
 | Docker daemon or permission error | On the Linux lab host, run `docker info` as the lab user. Start the native rootful Engine or configure the lab user's socket access. Keep Mininet and Docker Engine on the same Linux host. |
 | OVS database cannot be reached | Check `sudo systemctl status openvswitch-switch` and `sudo ovs-vsctl show`. On a dedicated host or VM, you can check the basic topology separately with `sudo mn --switch ovsbr --test pingall` as described by [Mininet](https://mininet.org/download/). |
 | SSH remote forwarding or Ollama preflight fails | Check the API on the inference machine first. Then verify the tunnel is still connected and that the lab host can reach the forwarded loopback port. A remote port already in use requires a different forwarded port and matching endpoint. |
-| Model is reported missing | Compare `ollama list` with `WPMC_PROFILE`. Pull the exact tags for that profile. Do not relabel a different model as the reference variant. |
+| Model is reported missing | Run `bash scripts/pull_models.sh` on the machine running Ollama. The preflight lists any required tags that are missing. |
 | Docker reports an ETCD platform mismatch | Inspect the host architecture and select a compatible ETCD image. Record the override and image ID when reporting results. |
 | A trial shows `NO VERDICT` | Read `response.error`, the Ollama finish reason, and `decision.code` in the corresponding trial record. Incomplete or expired responses do not authorize a DROP. |
 | Some explanations are unavailable | The audit records per-flow errors. Keep the OVS measurements and repeat just the audit if needed, using the commands below. |
@@ -163,7 +155,7 @@ PYTHONPATH=. python3 -B benchmark/audit.py "$TRIAL_PATH" \
 
 ## Verification status
 
-The automated unit suite and plan can run without a lab. The reference setup has run the 56 trials using the earlier laboratory installation on Linux ARM64 with a separate Apple Silicon inference host. End-to-end verification of this standalone publication tree on Linux, including the portable profile, is pending. Record separate results for each profile and platform you test.
+The automated unit suite and plan can run without a lab. The published 56-trial run used Linux ARM64 with a separate Apple Silicon inference host. End-to-end verification of the current model set on Linux is pending.
 
 The repository keeps generated output out of Git.
 

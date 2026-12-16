@@ -72,20 +72,14 @@ mkdir -p "${lock_path%/*}"
 exec 9>>"$lock_path"
 flock -n 9 || { printf 'Another WPMC run is active.\n' >&2; exit 1; }
 
-commit=""
-if command -v git >/dev/null &&
-   [[ "$(git rev-parse --show-toplevel 2>/dev/null || true)" == "$root" ]]; then
-  commit="$(git rev-parse --verify HEAD)"
-  test -z "$(GIT_OPTIONAL_LOCKS=0 git status --porcelain --untracked-files=no)" ||
-    { printf 'Commit tracked source changes before running the benchmark.\n' >&2; exit 1; }
-fi
+source_metadata="$(python3 -B benchmark/source_metadata.py)"
 
 mkdir -p "$root/results"
 run_root="$(mktemp -d "$root/results/run.XXXXXXXX")"
 tag="${run_root##*.}"
 export WPMC_TRIAL_PATH="$run_root/trials"
 export WPMC_IMAGE_MANIFEST="$run_root/images.json"
-export WPMC_COMMIT="$commit"
+export WPMC_SOURCE_METADATA="$source_metadata"
 export WPMC_ENVIRONMENT="$run_root/environment.json"
 printf '\n=== BUILD FOUR CoMAS SERVICES ===\n'
 build() {

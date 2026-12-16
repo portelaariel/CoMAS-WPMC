@@ -104,6 +104,8 @@ bash scripts/run_wpmc.sh
 - The unit tests and `--plan` run without Docker or Ollama.
 - `--check` verifies the local Docker Engine, OVS, sudo access and the exact model tags and digests. It does not build images or start trials.
 - The full command builds four CoMAS service images, smoke-tests the predictor, starts fresh Mininet and ETCD resources, measures OVS outcomes and audits the new records. It uses a separate Docker network and fresh ETCD data for each arm. Existing experiment results remain outside the inputs.
+- The predictor image includes the smoke test and its model with read permissions set at build time.
+- A local commit is optional. For a Git checkout, the protocol records the current commit when available, whether the working tree has changes, and a SHA-256 fingerprint of modified source trees.
 - To skip model-written prose after the run, use `bash scripts/run_wpmc.sh --evidence-only`. The six LLM decision modes and deterministic evidence audit still run.
 
 On `aarch64`, the launcher defaults to the ETCD digest used in the study. On other Linux architectures it defaults to the published ETCD 3.5.16 tag. You can set `WPMC_ETCD_IMAGE` to a compatible image reference. The resolved image ID and the reference are recorded. See the [ETCD 3.5.16 release](https://github.com/etcd-io/etcd/releases/tag/v3.5.16).
@@ -118,7 +120,7 @@ The terminal prints the path to a new directory under `results/run.*/`:
 | `benchmark.txt` and `audit.txt` | The scorecard and audit in separate files |
 | `benchmark.log` | Live benchmark output |
 | `environment.json` and `images.json` | Linux architecture and kernel, local tool versions and Docker image IDs |
-| `trials/benchmark-*/protocol.json` | Source commit, model profile and digests, Ollama version, model decision prompt, prompt language, prompt hash and trial order |
+| `trials/benchmark-*/protocol.json` | Source commit and working tree state, model profile and digests, Ollama version, model decision prompt, prompt language, prompt hash and trial order |
 | `trials/benchmark-*/summary.json` | Per-scenario outcomes, scores and timing |
 | `trials/benchmark-*/block-*/trial-*.json` | Raw recommendation, policy verdict, OVS observation and timings for each trial |
 | `trials/benchmark-*/explanation-audit.ndjson` | Verified trial records and generated explanations or per-flow explanation errors |
@@ -127,6 +129,8 @@ The terminal prints the path to a new directory under `results/run.*/`:
 **Raw** scores the recommendation. **OVS** scores the actual data-plane outcome. A false positive is a confirmed DROP when the expected outcome was PASS. A false negative is a missing DROP when one was expected. Drop latency runs from the last observation to the first positive OVS counter on the matching rule. A dash means no DROP was confirmed for that trial. The median uses confirmed DROPs on cases where a DROP was expected.
 
 For an article, report the exact commit, model profile, model digests, Ollama version, both machines' hardware, and Docker image IDs. A different Gemma variant, inference device or network can change model outputs and latency. Review model-written explanations against the trial records.
+
+For runs with local changes, make the corresponding source revision available. The recorded `source_tree_sha256` identifies the local files used for the run.
 
 ## Troubleshooting
 

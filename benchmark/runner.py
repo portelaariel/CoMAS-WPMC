@@ -21,11 +21,11 @@ from preflight import ollama_inventory
 from ovs_measurement import wait_file
 from policy import authorize_for
 from report import DISPLAY_NAMES, compare, print_report
+from source_metadata import source_metadata
 from topology_spec import DOMAINS, domain, domain_route, flow, ip, label, switch, switch_route
 from shadow import agent_endpoints, collect_decisions, verify_control, warm_model
 
 PARENT = lab.REPO / "results"
-COMMIT = None
 CASES = tuple(case for block in BLOCKS for case in block)
 
 
@@ -307,11 +307,13 @@ def main():
             for case in cases:
                 print(block, " -> ".join(DISPLAY_NAMES[a] for a in actors), SCENARIO_LABELS[case.name], label(case.hosts), case.should_drop)
         return 0
-    if COMMIT is not None:
-        lab.require(lab.command("git", "-C", str(lab.REPO), "rev-parse", "HEAD") == COMMIT,
-                    "Unexpected CoMAS commit")
-        lab.require(not lab.command("git", "-C", str(lab.REPO), "status", "--porcelain", "--untracked-files=no"),
-                    "The benchmark source has uncommitted changes")
+    source = source_metadata(lab.REPO)
+    expected_source = os.environ.get("WPMC_SOURCE_METADATA")
+    if expected_source is not None:
+        lab.require(json.loads(expected_source) == source,
+                    "The CoMAS source changed during setup. Start a new run.")
+    if source["source_dirty"]:
+        print("[SOURCE] Local changes are included. The source fingerprint will be recorded.", flush=True)
     ollama_version, installed = ollama_inventory(args.ollama_url)
     builds = {actor: installed[model] for actor, model in MODELS.items()}
     lab.command("sudo", "-n", "true")
@@ -320,7 +322,7 @@ def main():
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         started = time.monotonic_ns()
         protocol = {
-            "commit": COMMIT, "model_profile": PROFILE,
+            **source, "model_profile": PROFILE,
             "models": builds, "ollama_version": ollama_version,
             "max_generation_tokens": 256, "images": lab.MODELS,
             "environment": json.loads(Path(os.environ["WPMC_ENVIRONMENT"]).read_text())
@@ -340,7 +342,7 @@ def main():
                         "Resume requires an existing incomplete run")
             saved = json.loads((run / "protocol.json").read_text())
             lab.require(auth.digest(saved) == auth.digest(protocol),
-                        "Models, Ollama version, scenarios or policy changed since the start")
+                        "The source or benchmark configuration changed since the start")
         else:
             run = Path(tempfile.mkdtemp(prefix="benchmark-", dir=PARENT))
             lab.save(run / "protocol.json", protocol)

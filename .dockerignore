@@ -1,5 +1,5 @@
 # The root build context is used by Dockerfile.flow_predictor.
-# Runtime data, tests, Git history and local output are not image inputs.
+# Include the predictor and the two files used by its smoke test.
 *
 !Dockerfile.flow_predictor
 !flow_predictor_cnsm.py
@@ -11,5 +11,11 @@
 !qos_telemetry.py
 !comas/
 !comas/**
+!models/
+models/*
+!models/cic2019-drddos-udp-holt.json
+!tests/
+tests/*
+!tests/runtime_image_smoke.py
 **/__pycache__/
 **/*.py[cod]

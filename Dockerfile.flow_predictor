@@ -14,6 +14,9 @@ WORKDIR /app
 COPY flow_predictor_cnsm.py offline_model.py collaborative_decision.py \
     agent_protocol.py domain_agent.py agent_authority.py qos_telemetry.py /app/
 COPY comas/ /app/comas/
+COPY tests/runtime_image_smoke.py /app/_runtime_smoke.py
+COPY models/cic2019-drddos-udp-holt.json /app/_offline_model.json
+RUN chmod 0444 /app/_runtime_smoke.py /app/_offline_model.json
 
 # Default HTTP port. Override with -e PORT when starting the container.
 EXPOSE 6060

@@ -399,8 +399,11 @@ class SeriesState:
         self.key = key
         self.meta = meta                          # {"type": "flow"/"port", "dpid":.., "nw_src":.., ...}
         self.last_bytes: Optional[int] = None
+        self.last_packets: Optional[int] = None
         self.last_ts: Optional[float] = None
         self.rate_bps: float = 0.0
+        self.rate_pps: float = 0.0
+        self.avg_packet_bytes: float = 0.0
         self.predicted_bps: float = 0.0
         self.model_residual: float = 0.0
         self.idle_samples: int = 0
@@ -440,7 +443,8 @@ class SeriesState:
                 None, False,
             )
 
-    def ingest(self, byte_count: int, ts: float) -> Optional[Dict[str, Any]]:
+    def ingest(self, byte_count: int, ts: float,
+               packet_count: Optional[int] = None) -> Optional[Dict[str, Any]]:
         """
         Pre-processing + prediction + detection in one step.
         Returns anomaly dict (or None).
@@ -448,6 +452,7 @@ class SeriesState:
         # --- Preprocessing: counter delta, tolerant to reset/rollover ---
         if self.last_bytes is None:
             self.last_bytes, self.last_ts = byte_count, ts
+            self.last_packets = packet_count
             return None
 
         dt = ts - self.last_ts
@@ -459,6 +464,14 @@ class SeriesState:
         self.last_bytes, self.last_ts = byte_count, ts
 
         self.rate_bps = (delta * 8.0) / dt
+        if packet_count is not None:
+            if self.last_packets is not None:
+                delta_pkts = packet_count - self.last_packets
+                if delta_pkts < 0:
+                    delta_pkts = packet_count
+                self.rate_pps = delta_pkts / dt
+                self.avg_packet_bytes = (delta / delta_pkts) if delta_pkts > 0 else 0.0
+            self.last_packets = packet_count
 
         # Zero rate is not an anomalous drop. A single empty sample may simply be the
         # boundary between two bursts observed in different phases by multi-domain
@@ -535,6 +548,8 @@ class SeriesState:
             "key": self.key,
             "meta": self.meta,
             "observed_bps": round(self.rate_bps, 1),
+            "observed_pps": round(self.rate_pps, 1),
+            "avg_packet_bytes": round(self.avg_packet_bytes, 1),
             "predicted_bps": round(self.predicted_bps, 1),
             "z_score": round(z, 2),
             "threshold": self.detector.threshold_for(z),
@@ -635,7 +650,10 @@ class Collector:
                     continue
                 key = f"flow:{dpid}:{nw_src}->{nw_dst}"
                 meta = {"type": "flow", "dpid": dpid, "nw_src": nw_src, "nw_dst": nw_dst}
-                self.engine.ingest(key, meta, int(f.get("byte_count", 0)), ts)
+                self.engine.ingest(
+                    key, meta, int(f.get("byte_count", 0)), ts,
+                    packet_count=int(f.get("packet_count", 0)),
+                )
 
             # --- Flow burst heuristic (indicator of scan/DDoS) ---
             forwarding_rules = sum(1 for flow in flows if flow.get("actions") != [])
@@ -1787,13 +1805,14 @@ class PredictorEngine:
             logger.error("Agent requested without collaboration/ETCD; shadow mode unavailable")
 
     # ---- ingestion (called by Collector) ----
-    def ingest(self, key: str, meta: Dict[str, Any], byte_count: int, ts: float):
+    def ingest(self, key: str, meta: Dict[str, Any], byte_count: int, ts: float,
+               packet_count: Optional[int] = None):
         with self.lock:
             s = self.series.get(key)
             if s is None:
                 s = SeriesState(key, meta, self.offline_model)
                 self.series[key] = s
-            anomaly = s.ingest(byte_count, ts)
+            anomaly = s.ingest(byte_count, ts, packet_count=packet_count)
         if anomaly:
             self.register_anomaly(anomaly, mitigable=True)
 
@@ -2080,6 +2099,8 @@ class PredictorEngine:
             rows = [{
                 "key": s.key, "meta": s.meta,
                 "observed_bps": round(s.rate_bps, 1),
+                "observed_pps": round(s.rate_pps, 1),
+                "avg_packet_bytes": round(s.avg_packet_bytes, 1),
                 "predicted_next_bps": round(s.predictor.predict(1), 1),
                 "predicted_5step_bps": round(s.predictor.predict(5), 1),
                 "trend_bps": round(s.predictor.trend_bps, 1),

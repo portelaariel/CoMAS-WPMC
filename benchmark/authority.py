@@ -1,12 +1,13 @@
 """Decision prompt and authorization checks for the laboratory LLM."""
 import hashlib
 import json
+import os
 
 from agent_protocol import validate_agent_proposal
 from topology_spec import PATHS, domain, flow, voters
 
 NS = 1_000_000_000
-MAX_AGE = 12 * NS
+MAX_AGE = int(float(os.environ.get("WPMC_MAX_AGE_S", "12")) * NS)
 MAX_SKEW = 4 * NS
 ACTIONS = ("MITIGATE", "NO_MITIGATION", "ABSTAIN")
 STATUS = ("VERIFIED_ABUSE", "VERIFIED_BENIGN", "UNAVAILABLE", "CONFLICTING")
